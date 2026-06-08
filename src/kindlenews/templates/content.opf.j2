@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="book-id">{{ identifier }}</dc:identifier>
+    <dc:title>{{ title }}</dc:title>
+    <dc:creator>{{ author }}</dc:creator>
+    <dc:language>en</dc:language>
+    <meta property="dcterms:modified">{{ modified }}</meta>
+  </metadata>
+  <manifest>
+    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+    {% for chapter in chapters %}
+    <item id="{{ chapter.id }}" href="{{ chapter.filename }}" media-type="application/xhtml+xml"/>
+    {% endfor %}
+  </manifest>
+  <spine>
+    {% for chapter in chapters %}
+    <itemref idref="{{ chapter.id }}"/>
+    {% endfor %}
+  </spine>
+</package>

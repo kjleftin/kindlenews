@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+  <head>
+    <title>{{ chapter.section.title }}</title>
+    <style>
+      body {
+        font-family: serif;
+        line-height: 1.5;
+        margin: 2em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>{{ chapter.section.title }}</h1>
+    {% for story in chapter.section.stories %}
+    <article>
+      <h2 id="story-{{ loop.index }}">{{ story.title }}</h2>
+      {% if story.byline %}
+      <p><strong>{{ story.byline }}</strong></p>
+      {% endif %}
+      <p>
+        {% if story.section %}{{ story.section }}{% endif %}
+        {% if story.section and story.published_at_display %} | {% endif %}
+        {% if story.published_at_display %}{{ story.published_at_display }}{% endif %}
+      </p>
+      {% if story.summary %}
+      <p><em>{{ story.summary }}</em></p>
+      {% endif %}
+      {% for paragraph in story.paragraphs[:5] %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+      {% if story.url %}
+      <p><a href="{{ story.url }}">{{ story.url }}</a></p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </body>
+</html>

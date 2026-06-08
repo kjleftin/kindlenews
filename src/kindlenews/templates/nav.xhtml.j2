@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+  <head>
+    <title>{{ title }}</title>
+  </head>
+  <body>
+    <nav epub:type="toc" xmlns:epub="http://www.idpf.org/2007/ops">
+      <h1>{{ title }}</h1>
+      <ol>
+        {% for chapter in chapters %}
+        <li>
+          <a href="{{ chapter.filename }}">{{ chapter.section.title }}</a>
+          <ol>
+            {% for story in chapter.section.stories %}
+            <li><a href="{{ chapter.filename }}#story-{{ loop.index }}">{{ story.title }}</a></li>
+            {% endfor %}
+          </ol>
+        </li>
+        {% endfor %}
+      </ol>
+    </nav>
+  </body>
+</html>
