@@ -22,7 +22,7 @@ RESEND_API_KEY=your-resend-api-key
 Generate the Guardian section brief EPUB:
 
 ```sh
-uv run --script src/kindlenews/hello_epub.py --output hello-world.epub
+uv run --script src/kindlenews/kindlenews.py
 ```
 
 The default brief includes one chapter for each section, with 5 story subsections per chapter:
@@ -39,11 +39,11 @@ travel
 Customize the story count per section:
 
 ```sh
-uv run --script src/kindlenews/hello_epub.py --output hello-world.epub --page-size 5
+uv run --script src/kindlenews/kindlenews.py --page-size 5
 ```
 
 Generate and send the EPUB to `KINDLE_EMAIL`:
 
 ```sh
-uv run --script src/kindlenews/hello_epub.py --output hello-world.epub --send
+uv run --script src/kindlenews/kindlenews.py --send
 ```

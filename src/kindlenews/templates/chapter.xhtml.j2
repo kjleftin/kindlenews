@@ -27,7 +27,7 @@
       {% if story.summary %}
       <p><em>{{ story.summary }}</em></p>
       {% endif %}
-      {% for paragraph in story.paragraphs[:5] %}
+      {% for paragraph in story.paragraphs %}
       <p>{{ paragraph }}</p>
       {% endfor %}
       {% if story.url %}
